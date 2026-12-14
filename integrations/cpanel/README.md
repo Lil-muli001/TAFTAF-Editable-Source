@@ -1,0 +1,11 @@
+# Connect the TAFTAF contact form to cPanel mail
+
+The site sends contact messages to this relay over HTTPS. The relay sends them to `info@taftaf.co.ke` using your cPanel mailbox. Visitors stay on TAFTAF when submitting the form. Use a cPanel hosting account that can run PHP and reach its outgoing SMTP server.
+
+1. In cPanel, open **Email Accounts → Connect Devices** for the sender mailbox. Use the SMTP host, mailbox address, and port from **Secure SSL/TLS Settings**. The relay supports implicit TLS on 465 or STARTTLS on 587.
+2. In the home directory of the cPanel account, outside `public_html`, create `taftaf-mail`. Run `composer require phpmailer/phpmailer` in that folder, before installing the public relay. It should create `taftaf-mail/vendor/autoload.php`.
+3. Copy `contact-config.example.php` to `taftaf-mail/contact-config.php`. If the relay key digest is blank, use `php -r '$key=bin2hex(random_bytes(32)); echo $key, PHP_EOL, hash("sha256", $key), PHP_EOL;'` to generate a key and its SHA-256 digest. Copy the digest to the private config. A prefilled digest can be used with the matching key already stored in Sites.
+4. Check the SMTP host, port, and mailbox address in the private config. Enter the mailbox password there. Keep this config outside the web root and readable only by the hosting account.
+5. Upload `contact-relay.php` directly to `public_html`. The relay expects the public directory and `taftaf-mail` to share the same parent. For production on `taftaf.co.ke`, use a separate HTTPS hostname that reaches the cPanel PHP directory directly. Ask the cPanel provider to confirm the document root and TLS certificate for that hostname. Use a URL that reaches the PHP file without redirection.
+6. Set `CONTACT_RELAY_URL` to the HTTPS relay URL and `CONTACT_RELAY_TOKEN` to the matching original key in the site’s deployment environment. Use Sites runtime settings for ChatGPT Sites, or `wrangler secret put` with your production config for the company’s Worker. Redeploy the site.
+7. Submit one message from the site. Check `info@taftaf.co.ke` and **Super Admin → Customer inquiries → Website contact messages**. That view keeps a copy of the message and shows whether the mail server accepted it.

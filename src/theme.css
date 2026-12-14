@@ -1,0 +1,12 @@
+:root {
+  --display-font: 'Archivo Black', 'Arial Black', Manrope, sans-serif;
+  --brand-red: #fe0001;
+  --brand-red-wash: color-mix(in srgb, var(--brand-red) 7%, white);
+  --green: #17181d;
+  --ink: #18191d;
+  --muted: #70747c;
+  --line: #e7e8eb;
+  --paper: #f7f7f8;
+  --white: #fff;
+  --shadow: 0 12px 34px #14151b14;
+}
